@@ -1,0 +1,53 @@
+# ── Secrets ───────────────────────────────────────────────────────────
+# La cause de l'incident du 05/02/2026 : l'ancien .gitignore etait le
+# gabarit Vite, il ne connaissait rien au backend Python. Cette section
+# passe en PREMIER, volontairement.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+
+# ── Python (ethica-backend) ───────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.db
+*.sqlite3
+
+# ── Node / front ──────────────────────────────────────────────────────
+node_modules
+dist
+dist-ssr
+*.local
+
+# ── Logs ──────────────────────────────────────────────────────────────
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ── Editeurs et systeme ───────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

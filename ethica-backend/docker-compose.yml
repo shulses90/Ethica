@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  ethica-bot:
+    build: .
+    image: ethica-bot:latest
+    container_name: ethica_v1
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./app:/app/app
+      - ethica_data:/data
+    environment:
+      - APP_ENV=production
+      - ECO_MODE=balanced
+      # Les clés API doivent être passées via un fichier .env à la racine
+    env_file:
+      - .env
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 256M
+    networks:
+      - ethica_net
+
+volumes:
+  ethica_data:
+
+networks:
+  ethica_net:
+    driver: bridge
